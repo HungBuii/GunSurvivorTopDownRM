@@ -7,6 +7,7 @@
 #include "PaperZDCharacter.h"
 #include "Hero.generated.h"
 
+class UPaperSpriteComponent;
 class UCameraComponent;
 class USpringArmComponent;
 
@@ -58,4 +59,11 @@ private:
 	
 	/** Store move value when press button */
 	FVector2D CurrentMoveValue = FVector2D::ZeroVector;
+	
+	/** Gun */
+	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, meta = (AllowPrivateAccess = "true"))
+	USceneComponent* GunParent;
+	
+	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, meta = (AllowPrivateAccess = "true"))
+	UPaperSpriteComponent* GunSprite;
 };
