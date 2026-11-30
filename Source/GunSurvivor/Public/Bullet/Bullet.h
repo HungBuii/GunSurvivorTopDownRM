@@ -36,5 +36,6 @@ private:
 	FVector2D Direction;
 	
 	/** Speed  */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category= "Speed", meta = (AllowPrivateAccess = "true"))
 	float Speed = 100.f;
 };
