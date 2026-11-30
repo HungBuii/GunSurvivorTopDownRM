@@ -94,13 +94,14 @@ void AHero::MoveCompleted()
 
 void AHero::UpdateDirection(float _MoveDirection)
 {
-	FRotator CurrentRotation = Controller->GetControlRotation();
+	AGunSurvivorPlayerController* GunSurvivorPlayerController = Cast<AGunSurvivorPlayerController>(Controller);
+	FRotator CurrentRotation = GunSurvivorPlayerController->GetControlRotation();
 	
 	if (_MoveDirection > 0.f)
 	{
 		if (CurrentRotation.Yaw != 0.f)
 		{
-			Controller->SetControlRotation(FRotator(CurrentRotation.Pitch, 0.f, CurrentRotation.Roll));
+			GunSurvivorPlayerController->SetControlRotation(FRotator(CurrentRotation.Pitch, 0.f, CurrentRotation.Roll));
 		}
 	}
 	
@@ -108,8 +109,26 @@ void AHero::UpdateDirection(float _MoveDirection)
 	{
 		if (CurrentRotation.Yaw != 180.f)
 		{
-			Controller->SetControlRotation(FRotator(CurrentRotation.Pitch, 180.f, CurrentRotation.Roll));
+			GunSurvivorPlayerController->SetControlRotation(FRotator(CurrentRotation.Pitch, 180.f, CurrentRotation.Roll));
 		}
+	}
+}
+
+void AHero::RotateGunDirection()
+{
+	AGunSurvivorPlayerController* GunSurvivorPlayerController = Cast<AGunSurvivorPlayerController>(Controller);
+	
+	if (GunSurvivorPlayerController)
+	{
+		FVector MouseWorldLocation, MouseWorldDirection;
+		GunSurvivorPlayerController->DeprojectMousePositionToWorld(MouseWorldLocation, MouseWorldDirection);
+		
+		FVector CurrentLocation = GetActorLocation();
+		FVector Start = FVector(CurrentLocation.X, 0.f, CurrentLocation.Z);
+		FVector Target = FVector(MouseWorldLocation.X, 0.f, MouseWorldLocation.Z);
+		FRotator GunParentRotator = UKismetMathLibrary::FindLookAtRotation(Start, Target);
+		
+		GunParent->SetWorldRotation(GunParentRotator);
 	}
 }
 
@@ -118,20 +137,7 @@ void AHero::Tick(float DeltaTime)
 	Super::Tick(DeltaTime);
 	
 	// Rotate the gun
-	AGunSurvivorPlayerController* GunSurvivorPlayerController = Cast<AGunSurvivorPlayerController>(Controller);
-	
-	if (GunSurvivorPlayerController)
-	{
-		FVector MouseWorldLocation, MouseWorldDirection;
-		GunSurvivorPlayerController->DeprojectMousePositionToWorld(MouseWorldLocation, MouseWorldDirection);
-
-		FVector CurrentLocation = GetActorLocation();
-		FVector Start = FVector(CurrentLocation.X, 0.f, CurrentLocation.Z);
-		FVector Target = FVector(MouseWorldLocation.X, 0.f, MouseWorldLocation.Z);
-		FRotator GunParentRotator = UKismetMathLibrary::FindLookAtRotation(Start, Target);
-
-		GunParent->SetRelativeRotation(GunParentRotator);
-	}
+	RotateGunDirection();
 }
 
 FVector2D AHero::GetCurrentMoveValue() const

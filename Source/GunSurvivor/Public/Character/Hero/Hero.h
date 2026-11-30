@@ -33,6 +33,9 @@ protected:
 	/** Update direction hero */
 	void UpdateDirection(float _MoveDirection);
 	
+	/** Rotate Gun */
+	void RotateGunDirection();
+	
 public:
 	virtual void Tick(float DeltaTime) override;
 	
