@@ -68,4 +68,11 @@ private:
 	
 	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, meta = (AllowPrivateAccess = "true"))
 	UPaperSpriteComponent* GunSprite;
+	
+	/** Bullet */
+	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, meta = (AllowPrivateAccess = "true"))
+	USceneComponent* BulletSpawnPosition;
+	
+	UPROPERTY(EditDefaultsOnly, Category= "Bullet", meta = (AllowPrivateAccess = "true"))
+	TSubclassOf<class ABullet> BulletActorToSpawn;
 };
