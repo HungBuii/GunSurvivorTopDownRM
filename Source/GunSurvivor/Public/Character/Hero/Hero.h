@@ -34,6 +34,8 @@ protected:
 	void UpdateDirection(float _MoveDirection);
 	
 public:
+	virtual void Tick(float DeltaTime) override;
+	
 	/** Get move value when press button */
 	UFUNCTION(BlueprintCallable, Category = "Input Value")
 	FVector2D GetCurrentMoveValue() const;

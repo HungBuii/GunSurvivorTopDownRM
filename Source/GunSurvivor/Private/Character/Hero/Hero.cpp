@@ -8,11 +8,12 @@
 #include "PaperSpriteComponent.h"
 #include "Camera/CameraComponent.h"
 #include "GameFramework/SpringArmComponent.h"
+#include "Kismet/KismetMathLibrary.h"
 #include "Player/GunSurvivorPlayerController.h"
 
 AHero::AHero()
 {
-	PrimaryActorTick.bCanEverTick = false;
+	PrimaryActorTick.bCanEverTick = true;
 	
 	SpringArm = CreateDefaultSubobject<USpringArmComponent>(TEXT("SpringArm"));
 	SpringArm->SetupAttachment(RootComponent);
@@ -105,6 +106,27 @@ void AHero::UpdateDirection(float _MoveDirection)
 		{
 			Controller->SetControlRotation(FRotator(CurrentRotation.Pitch, 180.f, CurrentRotation.Roll));
 		}
+	}
+}
+
+void AHero::Tick(float DeltaTime)
+{
+	Super::Tick(DeltaTime);
+	
+	// Rotate the gun
+	AGunSurvivorPlayerController* GunSurvivorPlayerController = Cast<AGunSurvivorPlayerController>(Controller);
+	
+	if (GunSurvivorPlayerController)
+	{
+		FVector MouseWorldLocation, MouseWorldDirection;
+		GunSurvivorPlayerController->DeprojectMousePositionToWorld(MouseWorldLocation, MouseWorldDirection);
+
+		FVector CurrentLocation = GetActorLocation();
+		FVector Start = FVector(CurrentLocation.X, 0.f, CurrentLocation.Z);
+		FVector Target = FVector(MouseWorldLocation.X, 0.f, MouseWorldLocation.Z);
+		FRotator GunParentRotator = UKismetMathLibrary::FindLookAtRotation(Start, Target);
+
+		GunParent->SetRelativeRotation(GunParentRotator);
 	}
 }
 
