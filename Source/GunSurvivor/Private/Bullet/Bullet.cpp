@@ -10,7 +10,7 @@
 ABullet::ABullet()
 {
  	// Set this actor to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
-	PrimaryActorTick.bCanEverTick = false;
+	PrimaryActorTick.bCanEverTick = true;
 	
 	SphereComp = CreateDefaultSubobject<USphereComponent>(TEXT("SphereComp"));
 	SetRootComponent(SphereComp);
@@ -24,5 +24,21 @@ void ABullet::BeginPlay()
 {
 	Super::BeginPlay();
 	
+}
+
+void ABullet::Tick(float DeltaTime)
+{
+	Super::Tick(DeltaTime);
+	
+	// Bullet movement when fired
+	FVector CurrentLocation = GetActorLocation();
+	FVector2D DistaneToMove = Direction * Speed * GetWorld()->GetDeltaSeconds();
+	FVector NewLocation = CurrentLocation + FVector(DistaneToMove.X, 0.f, DistaneToMove.Y);
+	SetActorLocation(NewLocation);
+}
+
+void ABullet::Launch(FVector2D _Direction)
+{
+	Direction = _Direction;
 }
 

@@ -7,6 +7,7 @@
 #include "PaperZDCharacter.h"
 #include "Hero.generated.h"
 
+class UInputAction;
 class UPaperSpriteComponent;
 class UCameraComponent;
 class USpringArmComponent;
@@ -29,6 +30,9 @@ protected:
 	/** Move action */
 	void Move(const FInputActionValue& Value);
 	void MoveCompleted();
+	
+	/** Fire action */
+	void Fire();
 	
 	/** Update direction hero */
 	void UpdateDirection(float _MoveDirection);
@@ -56,7 +60,10 @@ private:
 	class UInputMappingContext* InputMappingContext;
 	
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category= "Input", meta = (AllowPrivateAccess = "true"))
-	class UInputAction* MoveAction;
+	UInputAction* MoveAction;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category= "Input", meta = (AllowPrivateAccess = "true"))
+	UInputAction* FireAction;
 	
 	/** Speed */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category= "Speed", meta = (AllowPrivateAccess = "true"))

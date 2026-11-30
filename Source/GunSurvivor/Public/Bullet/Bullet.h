@@ -19,6 +19,11 @@ protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
 
+public:
+	virtual void Tick(float DeltaTime) override;
+	
+	void Launch(FVector2D _Direction);
+	
 private:
 	/** Bullet */
 	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, meta = (AllowPrivateAccess = "true"))
@@ -26,4 +31,10 @@ private:
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, meta = (AllowPrivateAccess = "true"))
 	class UPaperSpriteComponent* BulletSprite;
+	
+	/** Direction Bullet when fired  */
+	FVector2D Direction;
+	
+	/** Speed  */
+	float Speed = 100.f;
 };

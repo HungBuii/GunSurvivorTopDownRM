@@ -58,6 +58,8 @@ void AHero::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 	{
 		EnhancedInputComponent->BindAction(MoveAction, ETriggerEvent::Triggered, this, &AHero::Move);
 		EnhancedInputComponent->BindAction(MoveAction, ETriggerEvent::Completed, this, &AHero::MoveCompleted);
+		
+		EnhancedInputComponent->BindAction(FireAction, ETriggerEvent::Started, this, &AHero::Fire);
 	}
 }
 
@@ -90,6 +92,28 @@ void AHero::Move(const FInputActionValue& Value)
 void AHero::MoveCompleted()
 {
 	CurrentMoveValue = FVector2D::ZeroVector;
+}
+
+void AHero::Fire()
+{
+	ABullet* Bullet = GetWorld()->SpawnActor<ABullet>(BulletActorToSpawn, BulletSpawnPosition->GetComponentLocation(),
+			FRotator::ZeroRotator);
+	check(Bullet);
+	
+	// Get mouse world location
+	AGunSurvivorPlayerController* GunSurvivorPlayerController = Cast<AGunSurvivorPlayerController>(Controller);
+	check(GunSurvivorPlayerController);
+	FVector MouseWorldLocation, MouseWorldDirection;
+	GunSurvivorPlayerController->DeprojectMousePositionToWorld(MouseWorldLocation, MouseWorldDirection);
+	
+	// Calculate bullet direction
+	FVector CurrentLocation = GetActorLocation();
+	FVector2D BulletLocation = FVector2D(MouseWorldLocation.X - CurrentLocation.X,
+		MouseWorldLocation.Z - CurrentLocation.Z);
+	BulletLocation.Normalize(); // BulletLocation length = 1, direction keep (normalize)
+	
+	// Bullet fired
+	Bullet->Launch(BulletLocation);
 }
 
 void AHero::UpdateDirection(float _MoveDirection)
