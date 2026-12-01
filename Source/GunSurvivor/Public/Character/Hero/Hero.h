@@ -35,7 +35,7 @@ protected:
 	void Fire();
 	
 	/** Update direction hero */
-	void UpdateDirection(float _MoveDirection);
+	void UpdateDirection(float MoveDirection);
 	
 	/** Rotate Gun */
 	void RotateGunDirection();

@@ -37,8 +37,8 @@ void ABullet::Tick(float DeltaTime)
 	SetActorLocation(NewLocation);
 }
 
-void ABullet::Launch(FVector2D _Direction)
+void ABullet::Launch(FVector2D BulletDirection)
 {
-	Direction = _Direction;
+	Direction = BulletDirection;
 }
 

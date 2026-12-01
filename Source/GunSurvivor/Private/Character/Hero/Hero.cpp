@@ -116,12 +116,12 @@ void AHero::Fire()
 	Bullet->Launch(BulletLocation);
 }
 
-void AHero::UpdateDirection(float _MoveDirection)
+void AHero::UpdateDirection(float MoveDirection)
 {
 	AGunSurvivorPlayerController* GunSurvivorPlayerController = Cast<AGunSurvivorPlayerController>(Controller);
 	FRotator CurrentRotation = GunSurvivorPlayerController->GetControlRotation();
 	
-	if (_MoveDirection > 0.f)
+	if (MoveDirection > 0.f)
 	{
 		if (CurrentRotation.Yaw != 0.f)
 		{
@@ -129,7 +129,7 @@ void AHero::UpdateDirection(float _MoveDirection)
 		}
 	}
 	
-	if (_MoveDirection < 0.f)
+	if (MoveDirection < 0.f)
 	{
 		if (CurrentRotation.Yaw != 180.f)
 		{

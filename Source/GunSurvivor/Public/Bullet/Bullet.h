@@ -22,7 +22,7 @@ protected:
 public:
 	virtual void Tick(float DeltaTime) override;
 	
-	void Launch(FVector2D _Direction);
+	void Launch(FVector2D BulletDirection);
 	
 private:
 	/** Bullet */
