@@ -48,6 +48,8 @@ void AHero::BeginPlay()
 			Subsystem->AddMappingContext(InputMappingContext, 0);
 		}
 	}
+	
+	CurrentSpeed = Speed;
 }
 
 void AHero::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
@@ -72,7 +74,15 @@ void AHero::Move(const FInputActionValue& Value)
 	if (abs(MoveActionValue.Y) > 0)
 	{
 		FVector CurrentLocation = GetActorLocation();
-		FVector DistanceToMove = GetActorUpVector() * Speed * MoveActionValue.Y * GetWorld()->GetDeltaSeconds();
+		
+		if ( (CurrentLocation.Z >= LimitValueMovement && MoveActionValue.Y > 0.f) || 
+			(CurrentLocation.Z <= -LimitValueMovement && MoveActionValue.Y < 0.f) )
+		{
+			CurrentSpeed = 0.f;
+		}
+		else CurrentSpeed = Speed;
+		
+		FVector DistanceToMove = GetActorUpVector() * CurrentSpeed * MoveActionValue.Y * GetWorld()->GetDeltaSeconds();
 		FVector NewLocation = CurrentLocation + DistanceToMove;
 		SetActorLocation(NewLocation);
 	}
@@ -82,7 +92,15 @@ void AHero::Move(const FInputActionValue& Value)
 		UpdateDirection(MoveActionValue.X);
 		
 		FVector CurrentLocation = GetActorLocation();
-		FVector DistanceToMove = GetActorForwardVector() * Speed * GetWorld()->GetDeltaSeconds();
+		
+		if ( (CurrentLocation.X >= LimitValueMovement && MoveActionValue.X > 0.f) || 
+			(CurrentLocation.X <= -LimitValueMovement && MoveActionValue.X < 0.f) )
+		{
+			CurrentSpeed = 0.f;
+		}
+		else CurrentSpeed = Speed;
+		
+		FVector DistanceToMove = GetActorForwardVector() * CurrentSpeed * GetWorld()->GetDeltaSeconds();
 		FVector NewLocation = CurrentLocation + DistanceToMove;
 		SetActorLocation(NewLocation);
 	}

@@ -69,6 +69,8 @@ private:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category= "Speed", meta = (AllowPrivateAccess = "true"))
 	float Speed = 100.f;
 	
+	float CurrentSpeed = 0.f;
+	
 	/** Store move value when press button */
 	FVector2D CurrentMoveValue = FVector2D::ZeroVector;
 	
@@ -85,4 +87,8 @@ private:
 	
 	UPROPERTY(EditDefaultsOnly, Category= "Bullet", meta = (AllowPrivateAccess = "true"))
 	TSubclassOf<class ABullet> BulletActorToSpawn;
+	
+	/** Movement limit value within the map */
+	UPROPERTY(EditDefaultsOnly, Category= "Movement Limit", meta = (AllowPrivateAccess = "true"))
+	float LimitValueMovement = 130.f;
 };
