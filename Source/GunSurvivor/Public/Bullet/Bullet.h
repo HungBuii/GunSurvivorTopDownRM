@@ -24,6 +24,8 @@ public:
 	
 	void Launch(FVector2D BulletDirection);
 	
+	void OnWaitTimerTimeoutToDestroy();
+	
 private:
 	/** Bullet */
 	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, meta = (AllowPrivateAccess = "true"))
@@ -38,4 +40,11 @@ private:
 	/** Speed  */
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category= "Speed", meta = (AllowPrivateAccess = "true"))
 	float Speed = 100.f;
+	
+	/** Time to destroy Bullet  */
+	FTimerHandle DestroyBulletTimerHandle;
+	
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category= "Timer", meta = (AllowPrivateAccess = "true"))
+	float TimerCount = 2.f;
+	
 };

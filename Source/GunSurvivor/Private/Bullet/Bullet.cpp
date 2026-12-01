@@ -40,5 +40,14 @@ void ABullet::Tick(float DeltaTime)
 void ABullet::Launch(FVector2D BulletDirection)
 {
 	Direction = BulletDirection;
+	
+	GetWorldTimerManager().SetTimer(DestroyBulletTimerHandle, this, &ABullet::OnWaitTimerTimeoutToDestroy,
+				1.f, false, TimerCount);
+	
+}
+
+void ABullet::OnWaitTimerTimeoutToDestroy()
+{
+	Destroy();
 }
 
