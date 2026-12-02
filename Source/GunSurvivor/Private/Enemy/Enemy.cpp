@@ -15,3 +15,23 @@ void AEnemy::BeginPlay()
 		Hero = Cast<AHero>(UGameplayStatics::GetActorOfClass(this, HeroClass));
 	}
 }
+
+void AEnemy::FollowTarget()
+{
+	FVector HeroLocation = Hero->GetActorLocation();
+	FVector CurrentLocation = GetActorLocation();
+	FVector DistanceToMove = HeroLocation - CurrentLocation;
+	DistanceToMove.Normalize();
+	FVector NewLocation = CurrentLocation + (DistanceToMove * Speed * GetWorld()->GetDeltaSeconds());
+	SetActorLocation(NewLocation);
+}
+
+void AEnemy::Tick(float DeltaTime)
+{
+	Super::Tick(DeltaTime);
+	
+	if (Hero != nullptr)
+	{
+		FollowTarget();
+	}
+}

@@ -18,6 +18,11 @@ class GUNSURVIVOR_API AEnemy : public APaperZDCharacter
 protected:
 	virtual void BeginPlay() override;
 	
+	void FollowTarget();
+	
+public:
+	virtual void Tick(float DeltaTime) override;
+	
 private:
 	/** Target Hero */
 	UPROPERTY(VisibleAnywhere, Category= "Target Hero", meta = (AllowPrivateAccess = "true"))
@@ -25,4 +30,8 @@ private:
 	
 	UPROPERTY(EditDefaultsOnly, Category= "Target Hero", meta = (AllowPrivateAccess = "true"))
 	TSubclassOf<AActor> HeroClass;
+	
+	/** Speed */
+	UPROPERTY(EditAnywhere, Category= "Speed", meta = (AllowPrivateAccess = "true"))
+	float Speed = 50.f;
 };
