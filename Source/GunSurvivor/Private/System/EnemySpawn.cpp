@@ -18,7 +18,8 @@ void AEnemySpawn::BeginPlay()
 {
 	Super::BeginPlay();
 	
-	SpawnEnemy();
+	GetWorldTimerManager().SetTimer(SpawnTimer, this, &AEnemySpawn::SpawnEnemy,
+		TimeSpawned, true, TimeSpawned);
 }
 
 // Called every frame

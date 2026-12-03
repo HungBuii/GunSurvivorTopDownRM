@@ -36,4 +36,10 @@ private:
 	/** Enemy */	
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category= "Enemy", meta = (AllowPrivateAccess = "true"))
 	TSubclassOf<AEnemy> EnemyClass;
+	
+	/** Time Spawn */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category= "Time Spawn", meta = (AllowPrivateAccess = "true"))
+	float TimeSpawned = 1.f;
+	
+	FTimerHandle SpawnTimer;
 };
