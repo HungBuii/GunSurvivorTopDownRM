@@ -175,6 +175,20 @@ void AHero::RotateGunDirection()
 	}
 }
 
+float AHero::GetHP()
+{
+	return HP;
+}
+
+void AHero::SetHP(float NewHP)
+{
+}
+
+void AHero::TakeDamage()
+{
+	HP -= 1;
+}
+
 void AHero::Died()
 {
 	UE_LOG(LogTemp, Warning, TEXT("Hero Died!"));

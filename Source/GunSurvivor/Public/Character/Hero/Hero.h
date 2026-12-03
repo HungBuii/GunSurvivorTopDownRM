@@ -41,6 +41,14 @@ protected:
 	void RotateGunDirection();
 	
 public:
+	/** Get/Set HP */
+	float GetHP();
+	
+	void SetHP(float NewHP);
+	
+	/** Take damage */
+	void TakeDamage();
+	
 	/** Die Action */
 	void Died();
 	

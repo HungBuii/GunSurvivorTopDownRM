@@ -45,7 +45,8 @@ void AEnemy::OverlapBegin(UPrimitiveComponent* OverlappedComponent, AActor* Othe
 	if (OtherActor == Hero)
 	{
 		UE_LOG(LogTemp, Log, TEXT("OtherActor: %s"), *OtherActor->GetName());
-		Hero->Died();
+		// Hero->Died();
+		Hero->TakeDamage();
 	}
 	
 }
