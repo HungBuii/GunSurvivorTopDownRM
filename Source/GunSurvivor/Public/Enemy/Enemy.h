@@ -7,9 +7,8 @@
 #include "Enemy.generated.h"
 
 class AHero;
-/**
- * 
- */
+
+
 UCLASS()
 class GUNSURVIVOR_API AEnemy : public APaperZDCharacter
 {
@@ -22,6 +21,10 @@ protected:
 	
 public:
 	virtual void Tick(float DeltaTime) override;
+	
+	UFUNCTION()
+	void OverlapBegin(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
+	UPrimitiveComponent* OtherComp, int OtherBodyIndex, bool FromSweep, const FHitResult& SweepResult);
 	
 private:
 	/** Target Hero */

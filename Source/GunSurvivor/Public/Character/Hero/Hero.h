@@ -47,6 +47,8 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Input Value")
 	FVector2D GetCurrentMoveValue() const;
 	
+	void Died();
+	
 private:
 	/** Camera */
 	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, meta = (AllowPrivateAccess = "true"))

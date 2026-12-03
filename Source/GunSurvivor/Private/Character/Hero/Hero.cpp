@@ -6,6 +6,7 @@
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
 #include "PaperSpriteComponent.h"
+#include "PaperZDAnimInstance.h"
 #include "Bullet/Bullet.h"
 #include "Camera/CameraComponent.h"
 #include "GameFramework/SpringArmComponent.h"
@@ -185,4 +186,10 @@ void AHero::Tick(float DeltaTime)
 FVector2D AHero::GetCurrentMoveValue() const
 {
 	return CurrentMoveValue;
+}
+
+void AHero::Died()
+{
+	UE_LOG(LogTemp, Warning, TEXT("Hero Died!"));
+	GetAnimInstance()->JumpToNode(FName("JumpDie"), FName("HeroStateMachine"));
 }

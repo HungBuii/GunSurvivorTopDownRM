@@ -4,6 +4,7 @@
 #include "Enemy/Enemy.h"
 
 #include "Character/Hero/Hero.h"
+#include "Components/CapsuleComponent.h"
 #include "Kismet/GameplayStatics.h"
 
 void AEnemy::BeginPlay()
@@ -14,6 +15,8 @@ void AEnemy::BeginPlay()
 	{
 		Hero = Cast<AHero>(UGameplayStatics::GetActorOfClass(this, HeroClass));
 	}
+	
+	GetCapsuleComponent()->OnComponentBeginOverlap.AddDynamic(this, &AEnemy::OverlapBegin);
 }
 
 void AEnemy::FollowTarget()
@@ -34,4 +37,15 @@ void AEnemy::Tick(float DeltaTime)
 	{
 		FollowTarget();
 	}
+}
+
+void AEnemy::OverlapBegin(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp,
+	int OtherBodyIndex, bool FromSweep, const FHitResult& SweepResult)
+{
+	if (OtherActor == Hero)
+	{
+		UE_LOG(LogTemp, Log, TEXT("OtherActor: %s"), *OtherActor->GetName());
+		Hero->Died();
+	}
+	
 }
