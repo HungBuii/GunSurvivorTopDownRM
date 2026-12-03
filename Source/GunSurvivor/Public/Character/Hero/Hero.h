@@ -51,6 +51,10 @@ public:
 	FVector2D GetCurrentMoveValue() const;
 	
 private:
+	/** HP */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category= "Input", meta = (AllowPrivateAccess = "true"))
+	float HP = 100.f;
+	
 	/** Camera */
 	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, meta = (AllowPrivateAccess = "true"))
 	USpringArmComponent* SpringArm;
