@@ -41,13 +41,14 @@ protected:
 	void RotateGunDirection();
 	
 public:
+	/** Die Action */
+	void Died();
+	
 	virtual void Tick(float DeltaTime) override;
 	
 	/** Get move value when press button */
 	UFUNCTION(BlueprintCallable, Category = "Input Value")
 	FVector2D GetCurrentMoveValue() const;
-	
-	void Died();
 	
 private:
 	/** Camera */

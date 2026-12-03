@@ -175,6 +175,12 @@ void AHero::RotateGunDirection()
 	}
 }
 
+void AHero::Died()
+{
+	UE_LOG(LogTemp, Warning, TEXT("Hero Died!"));
+	GetAnimInstance()->JumpToNode(FName("JumpDie"), FName("HeroStateMachine"));
+}
+
 void AHero::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
@@ -186,10 +192,4 @@ void AHero::Tick(float DeltaTime)
 FVector2D AHero::GetCurrentMoveValue() const
 {
 	return CurrentMoveValue;
-}
-
-void AHero::Died()
-{
-	UE_LOG(LogTemp, Warning, TEXT("Hero Died!"));
-	GetAnimInstance()->JumpToNode(FName("JumpDie"), FName("HeroStateMachine"));
 }
