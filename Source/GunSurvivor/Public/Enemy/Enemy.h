@@ -19,9 +19,13 @@ protected:
 	
 	void FollowTarget();
 	
+	/** Check collision */
+	void UpdateDirection(float MoveDirection);
+	
 public:
 	virtual void Tick(float DeltaTime) override;
 	
+	/** Check collision */
 	UFUNCTION()
 	void OverlapBegin(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
 	UPrimitiveComponent* OtherComp, int OtherBodyIndex, bool FromSweep, const FHitResult& SweepResult);
@@ -37,4 +41,8 @@ private:
 	/** Speed */
 	UPROPERTY(EditAnywhere, Category= "Speed", meta = (AllowPrivateAccess = "true"))
 	float Speed = 50.f;
+	
+	/** Limit the character's reach */
+	UPROPERTY(EditAnywhere, Category= "Limit Distance Character", meta = (AllowPrivateAccess = "true"))
+	float StopDistance = 10.f;
 };

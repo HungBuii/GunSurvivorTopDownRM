@@ -24,9 +24,34 @@ void AEnemy::FollowTarget()
 	FVector HeroLocation = Hero->GetActorLocation();
 	FVector CurrentLocation = GetActorLocation();
 	FVector DistanceToMove = HeroLocation - CurrentLocation;
-	DistanceToMove.Normalize();
-	FVector NewLocation = CurrentLocation + (DistanceToMove * Speed * GetWorld()->GetDeltaSeconds());
-	SetActorLocation(NewLocation);
+	float DistanceToMoveLength = DistanceToMove.Size();
+	if (DistanceToMoveLength >= StopDistance)
+	{
+		DistanceToMove.Normalize();
+		UpdateDirection(DistanceToMove.X);
+		FVector NewLocation = CurrentLocation + (DistanceToMove * Speed * GetWorld()->GetDeltaSeconds());
+		SetActorLocation(NewLocation);
+	}
+}
+
+void AEnemy::UpdateDirection(float MoveDirection)
+{
+	FRotator CurrentRotation = GetActorRotation();
+	
+	if (MoveDirection >= 0.f)
+	{
+		if (CurrentRotation.Yaw != 0.f)
+		{
+			SetActorRotation(FRotator(CurrentRotation.Pitch, 0.f, CurrentRotation.Roll));
+		}
+	}
+	else
+	{
+		if (CurrentRotation.Yaw != 180.f)
+		{
+			SetActorRotation(FRotator(CurrentRotation.Pitch, 180.f, CurrentRotation.Roll));
+		}
+	}
 }
 
 void AEnemy::Tick(float DeltaTime)
