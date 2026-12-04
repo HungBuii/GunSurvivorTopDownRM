@@ -60,7 +60,11 @@ void AEnemy::Tick(float DeltaTime)
 	
 	if (Hero != nullptr)
 	{
-		FollowTarget();
+		if (Hero->IsStillAlive())
+		{
+			FollowTarget();
+		}
+		else Hero == nullptr;
 	}
 }
 
