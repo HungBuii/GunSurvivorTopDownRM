@@ -26,6 +26,12 @@ public:
 	
 	void OnWaitTimerTimeoutToDestroy();
 	
+	UFUNCTION()
+	void OverlapBegin(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
+	UPrimitiveComponent* OtherComp, int OtherBodyIndex, bool FromSweep, const FHitResult& SweepResult);
+	
+	void DisableBullet();
+	
 private:
 	/** Bullet */
 	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, meta = (AllowPrivateAccess = "true"))
@@ -46,5 +52,8 @@ private:
 	
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category= "Timer", meta = (AllowPrivateAccess = "true"))
 	float TimerCount = 2.f;
+	
+	/** Status bullet  */
+	bool bIsDisable = false;
 	
 };

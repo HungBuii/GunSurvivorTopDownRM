@@ -5,6 +5,7 @@
 
 #include "PaperSpriteComponent.h"
 #include "Components/SphereComponent.h"
+#include "Enemy/Enemy.h"
 
 // Sets default values
 ABullet::ABullet()
@@ -24,6 +25,7 @@ void ABullet::BeginPlay()
 {
 	Super::BeginPlay();
 	
+	SphereComp->OnComponentBeginOverlap.AddDynamic(this, &ABullet::OverlapBegin);
 }
 
 void ABullet::Tick(float DeltaTime)
@@ -49,5 +51,28 @@ void ABullet::Launch(FVector2D BulletDirection)
 void ABullet::OnWaitTimerTimeoutToDestroy()
 {
 	Destroy();
+}
+
+void ABullet::OverlapBegin(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp,
+	int OtherBodyIndex, bool FromSweep, const FHitResult& SweepResult)
+{
+	AEnemy* Enemy = Cast<AEnemy>(OtherActor);
+
+	if (Enemy && Enemy->IsStillAlive())
+	{
+		DisableBullet();
+		// Enemy->Die();
+	}
+}
+
+void ABullet::DisableBullet()
+{
+	if (bIsDisable) return;
+
+	bIsDisable = true;
+
+	SphereComp->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+
+	BulletSprite->DestroyComponent();
 }
 

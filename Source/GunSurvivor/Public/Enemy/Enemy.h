@@ -25,12 +25,19 @@ protected:
 public:
 	virtual void Tick(float DeltaTime) override;
 	
+	/** Get Alive */
+	bool IsStillAlive() const { return bIsAlive; }
+	
 	/** Check collision */
 	UFUNCTION()
 	void OverlapBegin(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
 	UPrimitiveComponent* OtherComp, int OtherBodyIndex, bool FromSweep, const FHitResult& SweepResult);
 	
 private:
+	/** Alive? */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category= "Enemy Properties", meta = (AllowPrivateAccess = "true"))
+	bool bIsAlive = true;
+	
 	/** Target Hero */
 	UPROPERTY(VisibleAnywhere, Category= "Target Hero", meta = (AllowPrivateAccess = "true"))
 	TWeakObjectPtr<AHero> Hero;

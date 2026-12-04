@@ -16,6 +16,8 @@ void AEnemy::BeginPlay()
 		Hero = Cast<AHero>(UGameplayStatics::GetActorOfClass(this, HeroClass));
 	}
 	
+	bIsAlive = true;
+	
 	GetCapsuleComponent()->OnComponentBeginOverlap.AddDynamic(this, &AEnemy::OverlapBegin);
 }
 
