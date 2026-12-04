@@ -42,10 +42,9 @@ void AEnemy::Tick(float DeltaTime)
 void AEnemy::OverlapBegin(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp,
 	int OtherBodyIndex, bool FromSweep, const FHitResult& SweepResult)
 {
-	if (OtherActor == Hero)
+	if (OtherActor == Hero && Hero->IsStillAlive())
 	{
 		UE_LOG(LogTemp, Log, TEXT("OtherActor: %s"), *OtherActor->GetName());
-		// Hero->Died();
 		Hero->TakeDamage();
 	}
 	

@@ -51,6 +51,7 @@ void AHero::BeginPlay()
 	}
 	
 	CurrentSpeed = Speed;
+	bIsAlive = true;
 }
 
 void AHero::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
@@ -72,40 +73,42 @@ void AHero::Move(const FInputActionValue& Value)
 	GEngine->AddOnScreenDebugMessage(1, 10.f, FColor::White, MoveActionValue.ToString());
 	CurrentMoveValue = MoveActionValue;
 	
-	if (abs(MoveActionValue.Y) > 0)
+	if (bIsAlive)
 	{
-		FVector CurrentLocation = GetActorLocation();
-		
-		if ( (CurrentLocation.Z >= LimitValueMovement && MoveActionValue.Y > 0.f) || 
-			(CurrentLocation.Z <= -LimitValueMovement && MoveActionValue.Y < 0.f) )
+		if (abs(MoveActionValue.Y) > 0)
 		{
-			CurrentSpeed = 0.f;
+			FVector CurrentLocation = GetActorLocation();
+		
+			if ( (CurrentLocation.Z >= LimitValueMovement && MoveActionValue.Y > 0.f) || 
+				(CurrentLocation.Z <= -LimitValueMovement && MoveActionValue.Y < 0.f) )
+			{
+				CurrentSpeed = 0.f;
+			}
+			else CurrentSpeed = Speed;
+		
+			FVector DistanceToMove = GetActorUpVector() * CurrentSpeed * MoveActionValue.Y * GetWorld()->GetDeltaSeconds();
+			FVector NewLocation = CurrentLocation + DistanceToMove;
+			SetActorLocation(NewLocation);
 		}
-		else CurrentSpeed = Speed;
-		
-		FVector DistanceToMove = GetActorUpVector() * CurrentSpeed * MoveActionValue.Y * GetWorld()->GetDeltaSeconds();
-		FVector NewLocation = CurrentLocation + DistanceToMove;
-		SetActorLocation(NewLocation);
-	}
 	
-	if (abs(MoveActionValue.X) > 0)
-	{
-		UpdateDirection(MoveActionValue.X);
-		
-		FVector CurrentLocation = GetActorLocation();
-		
-		if ( (CurrentLocation.X >= LimitValueMovement && MoveActionValue.X > 0.f) || 
-			(CurrentLocation.X <= -LimitValueMovement && MoveActionValue.X < 0.f) )
+		if (abs(MoveActionValue.X) > 0)
 		{
-			CurrentSpeed = 0.f;
-		}
-		else CurrentSpeed = Speed;
+			UpdateDirection(MoveActionValue.X);
 		
-		FVector DistanceToMove = GetActorForwardVector() * CurrentSpeed * GetWorld()->GetDeltaSeconds();
-		FVector NewLocation = CurrentLocation + DistanceToMove;
-		SetActorLocation(NewLocation);
+			FVector CurrentLocation = GetActorLocation();
+		
+			if ( (CurrentLocation.X >= LimitValueMovement && MoveActionValue.X > 0.f) || 
+				(CurrentLocation.X <= -LimitValueMovement && MoveActionValue.X < 0.f) )
+			{
+				CurrentSpeed = 0.f;
+			}
+			else CurrentSpeed = Speed;
+		
+			FVector DistanceToMove = GetActorForwardVector() * CurrentSpeed * GetWorld()->GetDeltaSeconds();
+			FVector NewLocation = CurrentLocation + DistanceToMove;
+			SetActorLocation(NewLocation);
+		}
 	}
-	
 }
 
 void AHero::MoveCompleted()
@@ -115,24 +118,27 @@ void AHero::MoveCompleted()
 
 void AHero::Fire()
 {
-	ABullet* Bullet = GetWorld()->SpawnActor<ABullet>(BulletActorToSpawn, BulletSpawnPosition->GetComponentLocation(),
+	if (bIsAlive)
+	{
+		ABullet* Bullet = GetWorld()->SpawnActor<ABullet>(BulletActorToSpawn, BulletSpawnPosition->GetComponentLocation(),
 			FRotator::ZeroRotator);
-	check(Bullet);
+		check(Bullet);
 	
-	// Get mouse world location
-	AGunSurvivorPlayerController* GunSurvivorPlayerController = Cast<AGunSurvivorPlayerController>(Controller);
-	check(GunSurvivorPlayerController);
-	FVector MouseWorldLocation, MouseWorldDirection;
-	GunSurvivorPlayerController->DeprojectMousePositionToWorld(MouseWorldLocation, MouseWorldDirection);
+		// Get mouse world location
+		AGunSurvivorPlayerController* GunSurvivorPlayerController = Cast<AGunSurvivorPlayerController>(Controller);
+		check(GunSurvivorPlayerController);
+		FVector MouseWorldLocation, MouseWorldDirection;
+		GunSurvivorPlayerController->DeprojectMousePositionToWorld(MouseWorldLocation, MouseWorldDirection);
 	
-	// Calculate bullet direction
-	FVector CurrentLocation = GetActorLocation();
-	FVector2D BulletLocation = FVector2D(MouseWorldLocation.X - CurrentLocation.X,
-		MouseWorldLocation.Z - CurrentLocation.Z);
-	BulletLocation.Normalize(); // BulletLocation length = 1, direction keep (normalize)
+		// Calculate bullet direction
+		FVector CurrentLocation = GetActorLocation();
+		FVector2D BulletLocation = FVector2D(MouseWorldLocation.X - CurrentLocation.X,
+			MouseWorldLocation.Z - CurrentLocation.Z);
+		BulletLocation.Normalize(); // BulletLocation length = 1, direction keep (normalize)
 	
-	// Bullet fired
-	Bullet->Launch(BulletLocation);
+		// Bullet fired
+		Bullet->Launch(BulletLocation);
+	}
 }
 
 void AHero::UpdateDirection(float MoveDirection)
@@ -186,12 +192,21 @@ void AHero::SetHP(float NewHP)
 
 void AHero::TakeDamage()
 {
-	HP -= 1;
+	if (bIsAlive)
+	{
+		HP -= 1;
+	
+		if (HP <= 0)
+		{
+			HP = 0;
+			bIsAlive = false;
+			Died();
+		}
+	}
 }
 
 void AHero::Died()
 {
-	UE_LOG(LogTemp, Warning, TEXT("Hero Died!"));
 	GetAnimInstance()->JumpToNode(FName("JumpDie"), FName("HeroStateMachine"));
 }
 
@@ -199,8 +214,11 @@ void AHero::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 	
-	// Rotate the gun
-	RotateGunDirection();
+	if (bIsAlive)
+	{
+		// Rotate the gun
+		RotateGunDirection();
+	}
 }
 
 FVector2D AHero::GetCurrentMoveValue() const

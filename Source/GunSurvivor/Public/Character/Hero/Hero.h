@@ -34,6 +34,11 @@ protected:
 	/** Fire action */
 	void Fire();
 	
+public:
+	/** Get Alive */
+	bool IsStillAlive() const { return bIsAlive; }
+	
+protected:
 	/** Update direction hero */
 	void UpdateDirection(float MoveDirection);
 	
@@ -60,8 +65,12 @@ public:
 	
 private:
 	/** HP */
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category= "Input", meta = (AllowPrivateAccess = "true"))
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category= "Hero Properties", meta = (AllowPrivateAccess = "true"))
 	float HP = 100.f;
+	
+	/** Alive? */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category= "Hero Properties", meta = (AllowPrivateAccess = "true"))
+	bool bIsAlive = true;
 	
 	/** Camera */
 	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, meta = (AllowPrivateAccess = "true"))
