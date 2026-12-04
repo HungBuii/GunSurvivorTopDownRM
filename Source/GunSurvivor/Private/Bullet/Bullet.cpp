@@ -61,7 +61,7 @@ void ABullet::OverlapBegin(UPrimitiveComponent* OverlappedComponent, AActor* Oth
 	if (Enemy && Enemy->IsStillAlive())
 	{
 		DisableBullet();
-		// Enemy->Die();
+		Enemy->Die();
 	}
 }
 

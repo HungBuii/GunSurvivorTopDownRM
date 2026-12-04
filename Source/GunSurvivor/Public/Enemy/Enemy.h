@@ -28,6 +28,9 @@ public:
 	/** Get Alive */
 	bool IsStillAlive() const { return bIsAlive; }
 	
+	/** Die Action */
+	void Die();
+	
 	/** Check collision */
 	UFUNCTION()
 	void OverlapBegin(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
